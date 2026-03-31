@@ -5,7 +5,7 @@
   <p>
     <a href="#%EF%B8%8F-architecture">Architecture</a> • 
     <a href="#-chaos-engineering">Chaos Engineering</a> • 
-    <a href="#-golden-signals-observability">Observability</a> • 
+    <a href="#-dynatrace-observability">Observability</a> • 
     <a href="#-incident-postmortems">Postmortems</a>
   </p>
 
@@ -13,15 +13,15 @@
     <img src="https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white" alt="Terraform" />
     <img src="https://img.shields.io/badge/AWS_Route53-232F3E?logo=amazon-aws&logoColor=white" alt="AWS" />
     <img src="https://img.shields.io/badge/AWS_Lambda-FF9900?logo=aws-lambda&logoColor=white" alt="Lambda" />
+    <img src="https://img.shields.io/badge/Dynatrace-1496FF?logo=dynatrace&logoColor=white" alt="Dynatrace" />
     <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/Chaos_Engineering-red?logo=linux&logoColor=white" alt="Chaos" />
-    <img src="https://img.shields.io/badge/SRE-Golden_Signals-gold" alt="SRE" />
   </p>
 </div>
 
 ---
 
-This repository demonstrates advanced Site Reliability Engineering (SRE) practices applied to highly critical financial systems (e.g., Core Banking). It showcases Infrastructure as Code (IaC), advanced observability based on Google's 4 Golden Signals, and automated incident remediation.
+This repository demonstrates advanced Site Reliability Engineering (SRE) practices applied to highly critical financial systems (e.g., Core Banking). It showcases Infrastructure as Code (IaC), enterprise observability powered by **Dynatrace**, and automated incident remediation.
 
 ## 🏗️ Architecture
 
@@ -34,13 +34,11 @@ This repository demonstrates advanced Site Reliability Engineering (SRE) practic
 To prove the resilience of this architecture, we employ Chaos Engineering.
 The `chaos-engineering/az_blackhole.sh` script simulates a complete network partition of `us-east-1a` by dynamically modifying VPC Network ACLs to drop all traffic. This allows us to validate our SLIs, SLOs, and auto-remediation logic in real-time.
 
-## 📊 Observability (Golden Signals)
+## 📊 Dynatrace Observability & AI Root Cause Analysis
 
-Our Grafana dashboards (configured as code in the `observability/` directory) strictly monitor:
-1. **Latency:** P99 response times.
-2. **Traffic:** Requests Per Second (RPS).
-3. **Errors:** 5xx HTTP error rates (Strict Error Budget).
-4. **Saturation:** CPU & Memory thresholds.
+In high-stakes banking environments, standard metrics aren't enough. We utilize **Dynatrace OneAgent** for full-stack observability. 
+- **Davis AI:** Automatically detects the AZ network partition, correlates the infrastructure failure with the spike in 5xx HTTP errors, and generates a precise Problem Card.
+- **Automated Webhooks:** Dynatrace instantly fires a webhook to an AWS SNS topic, triggering our Lambda Auto-Remediation sequence with zero human intervention.
 
 ## 📚 Incident Management
 
